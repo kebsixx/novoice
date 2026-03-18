@@ -8,7 +8,7 @@ export default function AppToast({ toast, isDark }) {
   return (
     <div
       className={[
-        "pointer-events-none fixed right-3 bottom-24 left-3 z-50 mx-auto max-w-sm rounded-xl border px-3 py-2.5 text-sm shadow-lg backdrop-blur sm:right-6 sm:bottom-6 sm:left-auto sm:px-4 sm:py-3",
+        "pointer-events-none fixed right-3 top-20 left-3 z-50 mx-auto max-w-sm rounded-xl border px-3 py-2.5 text-sm shadow-lg backdrop-blur sm:right-6 sm:top-20 sm:left-auto sm:px-4 sm:py-3",
         toast.type === "success"
           ? isDark
             ? "border-emerald-700 bg-emerald-900/80 text-emerald-100"

@@ -8,28 +8,25 @@ function hashPassword(value) {
 }
 
 export default function useNotes(showToast) {
-  const [notes, setNotes] = useState([]);
+  const [notes, setNotes] = useState(() => {
+    if (typeof window === "undefined") return [];
+    const notesStr = localStorage.getItem(NOTES_KEY);
+    return notesStr ? JSON.parse(notesStr) : [];
+  });
   const [search, setSearch] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
-  const [passwordEnabled, setPasswordEnabled] = useState(false);
-  const [passwordHash, setPasswordHash] = useState("");
-  const [isLocked, setIsLocked] = useState(true);
-
-  useEffect(() => {
-    const storedPasswordHash = localStorage.getItem(PASSWORD_KEY);
-    if (storedPasswordHash) {
-      setPasswordEnabled(true);
-      setPasswordHash(storedPasswordHash);
-      setIsLocked(true);
-      return;
-    }
-
-    setPasswordEnabled(false);
-    setPasswordHash("");
-    setIsLocked(false);
-    const notesStr = localStorage.getItem(NOTES_KEY);
-    setNotes(notesStr ? JSON.parse(notesStr) : []);
-  }, []);
+  const [passwordEnabled, setPasswordEnabled] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !!localStorage.getItem(PASSWORD_KEY);
+  });
+  const [passwordHash, setPasswordHash] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return localStorage.getItem(PASSWORD_KEY) || "";
+  });
+  const [isLocked, setIsLocked] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !!localStorage.getItem(PASSWORD_KEY);
+  });
 
   useEffect(() => {
     if (!isLocked) {
